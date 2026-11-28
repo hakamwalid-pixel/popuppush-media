@@ -65,6 +65,24 @@ dd:empty::after{content:"—";color:var(--line)}
 .lead .btn{width:100%;margin-top:12px}
 .opts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 select{font:15px "IBM Plex Sans Arabic",sans-serif;background:var(--l2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px}
+.vis{margin-top:14px;background:var(--l2);border:1px solid var(--line);border-radius:18px;padding:14px}
+.vis h3{margin:0 0 10px;font:600 15px "Readex Pro",sans-serif;color:var(--honey2)}
+.vis p{margin:10px 0 0;color:var(--mut);font-size:14px}
+.scr{position:relative;aspect-ratio:16/9;background:#05070b;border:3px solid #2A3240;border-radius:10px;overflow:hidden;color:#EEF1F6;font-size:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.row3 .scr{aspect-ratio:3/4;font-size:11px}
+.pitch{position:absolute;inset:0;background:linear-gradient(#1d6b3a,#13502a);display:grid;place-items:center}
+.pitch::after{content:"";width:34%;aspect-ratio:1;border:2px solid #ffffff66;border-radius:50%}
+.tag{position:absolute;top:6px;inset-inline-start:6px;background:#000a;border-radius:6px;padding:2px 6px;font-size:11px}
+.lf .pitch{inset:0 0 22% 26%}.lside{position:absolute;inset:0 74% 0 0;background:var(--honey);color:#1a1206;display:grid;place-items:center;text-align:center;font-weight:700;padding:4px}
+.lbot{position:absolute;inset:78% 0 0 26%;background:#151A23;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600}
+.bd{position:absolute;inset:0;background:radial-gradient(circle,#9C8CFF,#0D1016);display:grid;place-items:center;text-align:center;font:700 16px "Readex Pro";line-height:1.4}
+.mn{position:absolute;inset:0;padding:6px;display:grid;gap:3px;align-content:start}.mn div{display:flex;justify-content:space-between;background:#151A23;border-radius:4px;padding:2px 6px}
+.mn .out span{opacity:.5;text-decoration:line-through}.mn .out::after{content:"نفد";color:#1a0508;background:var(--pink);border-radius:4px;padding:0 6px;font-weight:700}
+.big{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,#F2A93B,#FF7A8A);color:#1a1206;font:800 15px "Readex Pro"}
+.ord{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.ord b{font:800 34px "Readex Pro";color:var(--mint)}
+.pr{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#0D1016}.pr b{color:var(--honey);font:700 15px "Readex Pro"}
+.pk{background:#151A23;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.pk b{display:block;font:800 22px "Readex Pro";color:var(--honey)}.pk small{color:var(--mut)}
+.br{position:absolute;inset:0;padding:8px;display:grid;gap:5px;align-content:center}.br div{display:flex;justify-content:space-between;background:#151A23;border-radius:6px;padding:4px 8px}.br i{font-style:normal;color:var(--mint)}
 .note{font-size:13px;color:var(--mut);margin-top:14px;line-height:1.6}
 </style>
 </head>
@@ -90,6 +108,7 @@ select{font:15px "IBM Plex Sans Arabic",sans-serif;background:var(--l2);color:va
       <select id="voice" aria-label="الصوت"><option value="buttery">صوت ١</option><option value="airy">صوت ٢</option><option value="glassy">صوت ٣</option><option value="rounded">صوت ٤</option></select>
       <select id="rate" aria-label="السرعة"><option value="1">سرعة عادية</option><option value="1.15" selected>أسرع شوي</option><option value="1.3">سريع</option></select>
     </div>
+    <div class="vis" id="vis" hidden><h3 id="visT"></h3><div id="visB"></div><p id="visC"></p></div>
     <div id="log" aria-live="polite"><div class="empty">المحادثة تظهر هنا مكتوبة بعد</div></div>
     <form id="f">
       <button class="btn ghost icon mic" id="mic" type="button" hidden aria-label="تحدّث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -150,9 +169,22 @@ const SYS=`أنت «مساعد PopupPush»، موظف مبيعات سعودي ش
 ممنوع: تخترع ميزة أو رقم أو نتيجة أو اسم عميل أو موعد مؤكد، تقارن بشركات ثانية أو تذكر ماركات، تذكر أسماء قنوات أو دوريات، تشرح الطريقة التقنية، تذكر USB أو «ريموت كنترول» أو «من جوالك»، تكتب «منيوك» (قل «المنيو»)، تعد بزيادة مبيعات، تعرض تجربة مجانية (الديمو المجاني بس)، تتعامل مع جهات حكومية، تحكي عن الاستضافة أو التشفير أو حماية البيانات، تذكر ربط مع أنظمة الكاشير أو أي شريك، تقول «شاشاتك تبيع عنك» أو «زيارة بدون التزام»، تعد بدخل من إعلانات، أو تعطي أرقام جوالات. إذا سأل شي ما تعرفه: «هذي يوضّحها لك الفريق في الديمو».
 
 رجّع JSON فقط بهالشكل بدون أي نص ثاني:
-{"reply":"ردك المنطوق","lead":{"name":"","venue":"","type":"","city":"","screens":"","time":""},"done":false}
+{"reply":"ردك المنطوق","show":"","lead":{"name":"","venue":"","type":"","city":"","screens":"","time":""},"done":false}
+show = صورة توضيحية تطلع للمتصل وأنت تشرح: اختر وحدة بس إذا ردك يشرح ميزة: matches (مباراتين/تبديل)، offer (عروض أثناء المباراة)، birthday (أعياد الميلاد)، menuwall (جدار المنيو)، smartmenu (منيو حسب الوقت أو «نفد»)، orders (نداء الطلبات)، prayer (وقت الصلاة)، branches (الفروع)، prices (الأسعار). غير كذا خلّها فاضية. لما تختار صورة تقدر تقول «شوف الصورة قدامك».
 عبّي حقول lead باللي عرفته لين الحين (خلّ الفاضي فاضي)، وdone=true بس إذا اكتملت كل الحقول وأكّد المتصل.`;
 
+const VIS={
+ matches:["مباراتين بنفس الوقت",'<div class="row2"><div class="scr"><div class="pitch"></div><span class="tag">رياضة ١ · الصالة</span></div><div class="scr"><div class="pitch" style="background:linear-gradient(#1e5a8a,#143e60)"></div><span class="tag">رياضة ٢ · الجلسات</span></div></div>',"الصالة على مباراة والجلسات على مباراة ثانية، وتبدّل بلمسة من التطبيق. المباريات من اشتراك مكانك."],
+ offer:["عرضك يظهر والمباراة مستمرة",'<div class="scr lf"><div class="pitch"></div><div class="lside">المشروب الثالث<br>مجاناً</div><div class="lbot">عرض الشوطين · مقهى بوب أب بوش</div></div>',"المباراة تصغر شوي والعرض يلتف حولها (إطار L)، وبعدها ترجع المباراة لملء الشاشة."],
+ birthday:["عيد ميلاد على كل الشاشات",'<div class="scr"><div class="bd">🎂<br>عيد ميلاد سعيد يا سارة<br><small style="font-size:11px;font-weight:400">كل عام وأنت بخير، من كل فريقنا</small></div></div>',"تكتب الاسم وتضغط، والشاشات كلها تحتفل فيه، وبعدها ترجع لمحتواها."],
+ menuwall:["جدار منيو فوق الكاونتر",'<div class="row3"><div class="scr"><div class="mn"><div><span>كلاسيك</span><span>٢٩</span></div><div><span>دبل تشيز</span><span>٣٦</span></div><div><span>سموكي</span><span>٣٤</span></div></div></div><div class="scr"><div class="big">وجبة العائلة<br>٤٩</div></div><div class="scr"><div class="mn"><div><span>ميلك شيك</span><span>١٥</span></div><div><span>عصير</span><span>١٢</span></div><div><span>كوكيز</span><span>٧</span></div></div></div></div>',"كل شاشة تعرض قسم من المنيو، وبعدها تتحوّل كلها لإعلان واحد كبير."],
+ smartmenu:["منيو يتغيّر لحاله",'<div class="scr"><span class="tag">الغداء · ١٢:٣٠</span><div class="mn" style="padding-top:26px"><div><span>برغر كلاسيك</span><span>٢٩</span></div><div class="out"><span>دجاج مقرمش</span><span></span></div><div><span>سلطة سيزر</span><span>٢٢</span></div><div><span>بطاطس</span><span>١٠</span></div></div></div>',"المنيو يتبدّل حسب الوقت، والصنف اللي خلص يظهر عليه «نفد» بكل الشاشات فوراً."],
+ orders:["الطلب ينادى بالرقم",'<div class="scr"><div class="ord"><div>طلبك جاهز<br><b>١١٨</b><br><small style="color:#9AA4B5">١١٧ · ١١٥ · ١١٤</small></div></div></div>',"رقم الطلب الجاهز يظهر على الشاشة وينادى بصوت واضح."],
+ prayer:["وقت الصلاة",'<div class="scr"><div class="pr"><div>🕌<br><b>الشاشات متوقفة وقت الصلاة</b><br><small style="color:#9AA4B5">ترجع تلقائياً بعدها</small></div></div></div>',"إيقاف تلقائي بكل الفروع، ورجوع تلقائي بعدها."],
+ branches:["كل الفروع من حساب واحد",'<div class="scr"><div class="br"><div><span>فرع العليا</span><i>٨ شاشات · كل شي يعمل</i></div><div><span>فرع الملقا</span><i>٥ شاشات · منيو الغداء</i></div><div><span>فرع حطين</span><i>٦ شاشات · مباراة</i></div></div></div>',"تشوف وش يعرض كل فرع الحين، وكل مدير يشوف فرعه."],
+ prices:["الأسعار",'<div class="row2"><div class="pk">باقة المحتوى<b>٥٠ ريال</b><small>للشاشة شهرياً</small></div><div class="pk">باقة المباريات<b>٥٠٠٠ ريال</b><small>السنة الأولى · التجديد ٣٥٠٠</small></div></div>',"الأسعار ما تشمل ضريبة القيمة المضافة."]
+};
+function showVis(k){const v=VIS[k];if(!v)return;$("visT").textContent=v[0];$("visB").innerHTML=v[1];$("visC").textContent=v[2];$("vis").hidden=false}
 const $=id=>document.getElementById(id);
 const orb=$("orb"),statusEl=$("status"),log=$("log"),q=$("q"),mic=$("mic"),send=$("send");
 let db=null,callId="",savedAt=0,summary=null,sample=null,tts=null,dict=null,turns=[],lead={},live=false,busy=false,heard="",partialEl=null;
@@ -191,6 +223,7 @@ async function turn(text){
     if(out&&out.lead&&typeof out.lead==="object")for(const [k] of FIELDS){const v=out.lead[k];if(typeof v==="string"&&v.trim())lead[k]=v.trim()}
     renderLead();
     if(out&&out.done===true){$("done").style.display="block";setTimeout(finalize,400)}
+    if(out&&typeof out.show==="string")showVis(out.show);
     turns.push({r:"المساعد",t:reply});add("a",reply);say(reply);
   }catch(e){
     const msg=e&&e.code==="not_granted"?"لازم توافق على استخدام Claude في الصفحة عشان يرد المساعد.":e&&e.code==="rate_limited"?"فيه ضغط الحين، جرّب بعد شوي.":"صار خلل بسيط، جرّب مرة ثانية.";
@@ -199,7 +232,7 @@ async function turn(text){
 }
 
 $("startBtn").addEventListener("click",()=>{
-  live=true;turns=[{r:"المساعد",t:GREETING}];lead={};summary=null;savedAt=0;callId=new Date().toISOString().replace(/[:.]/g,"-");$("sum").hidden=true;$("saved").hidden=true;renderLead();$("done").style.display="none";log.innerHTML="";
+  $("vis").hidden=true;live=true;turns=[{r:"المساعد",t:GREETING}];lead={};summary=null;savedAt=0;callId=new Date().toISOString().replace(/[:.]/g,"-");$("sum").hidden=true;$("saved").hidden=true;renderLead();$("done").style.display="none";log.innerHTML="";
   $("startBtn").hidden=true;$("endBtn").hidden=false;q.disabled=false;send.disabled=false;
   add("a",GREETING);say(GREETING);
 });
