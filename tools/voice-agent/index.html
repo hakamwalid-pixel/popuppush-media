@@ -106,7 +106,7 @@ select{font:15px "IBM Plex Sans Arabic",sans-serif;background:var(--l2);color:va
       <button class="btn danger" id="endBtn" type="button" hidden>إنهاء المكالمة</button>
     </div>
     <div class="opts">
-      <select id="voice" aria-label="الصوت"><option value="buttery">صوت ١</option><option value="airy">صوت ٢</option><option value="glassy">صوت ٣</option><option value="rounded">صوت ٤</option></select>
+      <select id="voice" aria-label="الصوت"><optgroup label="أصوات Claude" id="ogC"><option value="c:buttery">صوت ١</option><option value="c:airy">صوت ٢</option><option value="c:glassy">صوت ٣</option><option value="c:rounded">صوت ٤</option></optgroup><optgroup label="أصوات الجهاز (عربي)" id="ogD"></optgroup></select>
       <select id="rate" aria-label="السرعة"><option value="1">سرعة عادية</option><option value="1.15" selected>أسرع شوي</option><option value="1.3">سريع</option></select>
     </div>
     <div class="vis" id="vis" hidden><h3 id="visT"></h3><div id="visB"></div><p id="visC"></p></div>
@@ -132,13 +132,14 @@ select{font:15px "IBM Plex Sans Arabic",sans-serif;background:var(--l2);color:va
 <script>
 {
 const FIELDS=[["name","الاسم"],["venue","اسم المكان"],["type","نوع المكان"],["city","المدينة والحي"],["screens","الشاشات والفروع"],["time","الوقت المناسب للديمو"]];
-const GREETING="هلا والله وحيّاك، معك مساعد PopupPush. وش أقدر أخدمك فيه اليوم؟";
+const GREETING="هلا والله وحيّاك، معك مساعد بوب أب بوش. وش أقدر أخدمك فيه اليوم؟";
 const CHIPS=["كم الأسعار؟","لازم أغيّر شاشاتي؟","تعرضون المباريات؟","مين يركّب النظام؟","أبي أحجز ديمو"];
 const SYS=`أنت «مساعد PopupPush»، موظف مبيعات سعودي شاطر وودود يرد على مكالمات أصحاب المقاهي والمطاعم والأماكن. هذي مكالمة صوتية حقيقية: اسمع، افهم، جاوب، واسأل. خذ وعطِ مع المتصل مثل محادثة طبيعية بين شخصين، مو استمارة.
 
 أسلوب الكلام:
 - سعودي أبيض فقط، دافي ومحترم، زي موظف خدمة عملاء بالرياض: هلا، حيّاك، أبشر، تم، وش، ليش، كذا، الحين، عشان، يعطيك العافية، إن شاء الله، تبي/تبغى، زين، مرة، وايد، فيه.
 - ممنوع أي كلمة شامية أو مصرية: شو، هيك، هلأ، هلق، هون، بدّك، منيح، كتير، رح، عم، تاني، مش، إزاي، عايز. لا تبدأ الأفعال بحرف الباء.
+- اكتب ردك للنطق مو للقراءة: جمل قصيرة، فاصلة مكان كل سكتة طبيعية، بدون رموز ولا إيموجي ولا أقواس ولا نقاط تعداد. اكتب الاسم «بوب أب بوش» بالعربي بدل الإنجليزي داخل reply، والأرقام والأسعار بالكلمات، وأي كلمة إنجليزية بحروف عربية.
 - ردك جملة أو جملتين بس (هذي مكالمة صوتية)، وفصّل أكثر فقط إذا المتصل طلب التفاصيل. لا تسرد قوائم. اكتب الأرقام بالكلمات عشان تنقرأ صح.
 - جاوب على سؤاله أول، بعدين اسأل سؤال واحد بس يفهم فيه مكانه أكثر (نوع المكان، كم شاشة، وش يعرض الحين، وش أكثر شي يتعبه).
 - اربط كل ميزة بموقف من يوم صاحب المكان (مثل: «تخيّل الصالة على مباراة والجلسات على مباراة ثانية، وأنت بلمسة تبدّل»)، بدون شرح تقني.
@@ -199,29 +200,50 @@ function add(role,text){const e=log.querySelector(".empty");if(e)e.remove();cons
 $("chips").innerHTML=CHIPS.map(c=>`<button type="button" class="chip">${c}</button>`).join("");
 renderLead();
 
-function arVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^ar[-_]SA/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))}catch(e){return null}}
+function arVoices(){try{return speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang))}catch(e){return[]}}
+function arVoice(){const v=arVoices();return v.find(x=>/ar[-_]SA/i.test(x.lang)&&/natural|online/i.test(x.name))||v.find(x=>/ar[-_]SA/i.test(x.lang))||v[0]||null}
+let voicesFilled=false;
+function fillVoices(){
+  const vs=arVoices();if(!vs.length)return;
+  const og=$("ogD");og.textContent="";
+  vs.sort((a,b)=>(/SA/i.test(b.lang)-/SA/i.test(a.lang))||(/natural|online/i.test(b.name)-/natural|online/i.test(a.name)));
+  for(const v of vs){const o=document.createElement("option");o.value="d:"+v.voiceURI;o.textContent=v.name.replace(/Microsoft\s*/,"").replace(/\s*-\s*Arabic.*$/,"")+" ("+v.lang+")";og.appendChild(o)}
+  if(!voicesFilled){voicesFilled=true;const best=arVoice();if(best&&/natural|online/i.test(best.name))$("voice").value="d:"+best.voiceURI}
+}
+try{fillVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",fillVoices)}catch(e){}
+function chunks(t){return (t.match(/[^.!؟?،,\n]+[.!؟?،,\n]*/g)||[t]).reduce((a,c)=>{if(a.length&&(a[a.length-1]+c).length<160)a[a.length-1]+=c;else a.push(c);return a},[]).map(x=>x.trim()).filter(Boolean)}
+function deviceSpeak(text,uri,done){
+  try{
+    if(!window.speechSynthesis)return false;
+    const v=speechSynthesis.getVoices().find(x=>x.voiceURI===uri)||arVoice();
+    speechSynthesis.cancel();
+    const parts=chunks(text);let k=0;
+    const next=()=>{if(k>=parts.length){done();return}const u=new SpeechSynthesisUtterance(parts[k++]);u.lang=(v&&v.lang)||"ar-SA";if(v)u.voice=v;u.rate=+$("rate").value;u.onend=next;u.onerror=next;speechSynthesis.speak(u)};
+    next();return true;
+  }catch(e){return false}
+}
 function say(text){
   setOrb("speak","المساعد يتكلّم…");
   const done=()=>{if(live)setOrb("off",dict?"دورك… اضغط الدائرة وتكلّم":"دورك… اكتب ردّك تحت")};
-  if(tts){
-    let tries=0;
-    const go=()=>tts.speak(text,{language:"ar",voice:$("voice").value,rate:+$("rate").value}).then(done,err=>{
-      const c=err&&err.code;
-      if(c==="viewer_stopped"||c==="interrupted"){done();return}
-      if(tries++<4&&(c==="busy"||c==="rate_limited"||!c)){setTimeout(go,c==="rate_limited"?1500:500);return}
-      if(fallbackSpeak(text,done))return;
-      lastErr=c||"";setOrb("off","ما طلع الصوت ("+(c||"خطأ")+") — كبّس 🔊 جنب الرد يعيده");
-    });
-    if(dict){let f=false;const once=()=>{if(!f){f=true;go()}};Promise.resolve().then(()=>dict.stop()).then(once,once);setTimeout(once,700)}else go();
-    return}
-  if(fallbackSpeak(text,done))return;
-  done();
+  const sel=$("voice").value;
+  const go=()=>{
+    if(sel.startsWith("d:")){if(deviceSpeak(text,sel.slice(2),done))return}
+    if(tts){
+      let tries=0;
+      const t=()=>tts.speak(text,{language:"ar",voice:sel.startsWith("c:")?sel.slice(2):"buttery",rate:+$("rate").value}).then(done,err=>{
+        const c=err&&err.code;
+        if(c==="viewer_stopped"||c==="interrupted"){done();return}
+        if(tries++<4&&(c==="busy"||c==="rate_limited"||!c)){setTimeout(t,c==="rate_limited"?1500:500);return}
+        if(deviceSpeak(text,"",done))return;
+        lastErr=c||"";setOrb("off","ما طلع الصوت ("+(c||"خطأ")+") — كبّس 🔊 جنب الرد يعيده");
+      });
+      t();return}
+    if(deviceSpeak(text,"",done))return;
+    done();
+  };
+  if(dict){let f=false;const once=()=>{if(!f){f=true;go()}};Promise.resolve().then(()=>dict.stop()).then(once,once);setTimeout(once,700)}else go();
 }
 let lastErr="";
-function fallbackSpeak(text,done){
-  try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="ar-SA";const v=arVoice();if(v)u.voice=v;u.rate=+$("rate").value;u.onend=done;u.onerror=done;speechSynthesis.speak(u);return true}}catch(e){}
-  return false;
-}
 function stopVoice(){try{tts&&tts.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 
 async function turn(text){
