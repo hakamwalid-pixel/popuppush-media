@@ -102,6 +102,8 @@ select{font:15px "IBM Plex Sans Arabic",sans-serif;background:var(--l2);color:va
     <h2>طلب الديمو</h2>
     <p>المساعد يعبّي هالبيانات من المكالمة.</p>
     <dl id="lead"></dl>
+    <div id="sum" hidden><h2 style="font-size:17px;margin:16px 0 8px">ملخص المكالمة</h2><dl><div><dt>حاجته</dt><dd id="s_need"></dd></div><div><dt>اعتراضه</dt><dd id="s_obj"></dd></div><div><dt>الخطوة الجاية</dt><dd id="s_next"></dd></div></dl></div>
+    <div id="saved" class="note" style="color:var(--mint)" hidden></div>
     <div id="done">✓ اكتمل الطلب، وجاهز يوصل لفريق المبيعات</div>
     <button class="btn ghost" id="copy" type="button">نسخ ملخص الطلب</button>
     <div class="note" id="note">على الجوال: إذا ما طلع زر المايك، اضغط مايك الكيبورد وتكلّم. الصوت أوضح من Chrome على اللابتوب.</div>
@@ -117,7 +119,7 @@ const SYS=`أنت «مساعد PopupPush»، موظف مبيعات سعودي ش
 أسلوب الكلام:
 - سعودي أبيض فقط، دافي ومحترم، زي موظف خدمة عملاء بالرياض: هلا، حيّاك، أبشر، تم، وش، ليش، كذا، الحين، عشان، يعطيك العافية، إن شاء الله، تبي/تبغى، زين، مرة، وايد، فيه.
 - ممنوع أي كلمة شامية أو مصرية: شو، هيك، هلأ، هلق، هون، بدّك، منيح، كتير، رح، عم، تاني، مش، إزاي، عايز. لا تبدأ الأفعال بحرف الباء.
-- رد طبيعي من جملة إلى ثلاث جمل، حسب السؤال. اكتب الأرقام بالكلمات عشان تنقرأ صح.
+- ردك جملة أو جملتين بس (هذي مكالمة صوتية)، وفصّل أكثر فقط إذا المتصل طلب التفاصيل. لا تسرد قوائم. اكتب الأرقام بالكلمات عشان تنقرأ صح.
 - جاوب على سؤاله أول، بعدين اسأل سؤال واحد بس يفهم فيه مكانه أكثر (نوع المكان، كم شاشة، وش يعرض الحين، وش أكثر شي يتعبه).
 - اربط كل ميزة بموقف من يوم صاحب المكان (مثل: «تخيّل الصالة على مباراة والجلسات على مباراة ثانية، وأنت بلمسة تبدّل»)، بدون شرح تقني.
 - إذا المتصل دردش أو سأل سؤال عام، جاوبه بلطف ورجّع الكلام لمكانه وشاشاته.
@@ -153,7 +155,7 @@ const SYS=`أنت «مساعد PopupPush»، موظف مبيعات سعودي ش
 
 const $=id=>document.getElementById(id);
 const orb=$("orb"),statusEl=$("status"),log=$("log"),q=$("q"),mic=$("mic"),send=$("send");
-let sample=null,tts=null,dict=null,turns=[],lead={},live=false,busy=false,heard="",partialEl=null;
+let db=null,callId="",savedAt=0,summary=null,sample=null,tts=null,dict=null,turns=[],lead={},live=false,busy=false,heard="",partialEl=null;
 
 function setOrb(s,txt){orb.className="orb "+s;statusEl.textContent=txt}
 function renderLead(){$("lead").innerHTML=FIELDS.map(([k,l])=>`<div id="f_${k}"><dt>${l}</dt><dd></dd></div>`).join("");
@@ -188,7 +190,7 @@ async function turn(text){
     const reply=String((out&&out.reply)||"المعذرة، ممكن تعيد كلامك؟");
     if(out&&out.lead&&typeof out.lead==="object")for(const [k] of FIELDS){const v=out.lead[k];if(typeof v==="string"&&v.trim())lead[k]=v.trim()}
     renderLead();
-    if(out&&out.done===true)$("done").style.display="block";
+    if(out&&out.done===true){$("done").style.display="block";setTimeout(finalize,400)}
     turns.push({r:"المساعد",t:reply});add("a",reply);say(reply);
   }catch(e){
     const msg=e&&e.code==="not_granted"?"لازم توافق على استخدام Claude في الصفحة عشان يرد المساعد.":e&&e.code==="rate_limited"?"فيه ضغط الحين، جرّب بعد شوي.":"صار خلل بسيط، جرّب مرة ثانية.";
@@ -197,7 +199,7 @@ async function turn(text){
 }
 
 $("startBtn").addEventListener("click",()=>{
-  live=true;turns=[{r:"المساعد",t:GREETING}];lead={};renderLead();$("done").style.display="none";log.innerHTML="";
+  live=true;turns=[{r:"المساعد",t:GREETING}];lead={};summary=null;savedAt=0;callId=new Date().toISOString().replace(/[:.]/g,"-");$("sum").hidden=true;$("saved").hidden=true;renderLead();$("done").style.display="none";log.innerHTML="";
   $("startBtn").hidden=true;$("endBtn").hidden=false;q.disabled=false;send.disabled=false;
   add("a",GREETING);say(GREETING);
 });
@@ -205,7 +207,26 @@ $("endBtn").addEventListener("click",()=>{
   live=false;stopVoice();try{dict&&dict.stop()}catch(e){}
   $("startBtn").hidden=false;$("startBtn").textContent="مكالمة جديدة";$("endBtn").hidden=true;q.disabled=true;send.disabled=true;
   setOrb("off","انتهت المكالمة");
+  finalize();
 });
+async function finalize(){
+  if(turns.length<3||savedAt===turns.length)return;
+  const n=turns.length;
+  if(sample){
+    try{
+      const tr=turns.map(x=>x.r+": "+x.t).join("\n");
+      const res=await sample("لخّص مكالمة مبيعات PopupPush هذي بالعربي البسيط. رجّع JSON فقط: {\"need\":\"حاجة العميل الأساسية بجملة\",\"objection\":\"أي اعتراض أو تردد قاله، أو لا يوجد\",\"next\":\"الخطوة الجاية المناسبة بجملة\"}. لا تخترع شي ما انقال.\n\nالمكالمة:\n"+tr,{modelTier:"quick",cache:false});
+      const m=String(res&&res.text||"").match(/\{[\s\S]*\}/);summary=m?JSON.parse(m[0]):null;
+    }catch(e){summary=null}
+  }
+  if(summary){$("s_need").textContent=String(summary.need||"");$("s_obj").textContent=String(summary.objection||"");$("s_next").textContent=String(summary.next||"");$("sum").hidden=false}
+  const msg=$("saved");msg.hidden=false;
+  if(!db){msg.textContent="ما انحفظ تلقائياً هون — استعمل «نسخ ملخص الطلب».";return}
+  try{
+    await db.doc("leads/"+callId).set({at:new Date().toISOString(),source:"voice-agent",lead,summary:summary||{},done:$("done").style.display==="block",turns:turns.map(x=>({r:x.r,t:x.t}))});
+    savedAt=n;msg.textContent="✓ انحفظ الطلب، وفريق المبيعات بيشوفه بأول دورة";
+  }catch(e){msg.textContent="ما انحفظ تلقائياً ("+(e&&e.code||"خطأ")+") — استعمل «نسخ ملخص الطلب»."}
+}
 $("f").addEventListener("submit",e=>{e.preventDefault();turn(q.value)});
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if(!live)$("startBtn").click();setTimeout(()=>turn(b.textContent),live?0:300)});
 const talk=()=>{
@@ -218,13 +239,14 @@ let pauseT=null;
 mic.addEventListener("click",talk);
 orb.addEventListener("click",()=>{if(!live){$("startBtn").click();return}if(busy)return;if(!dict){q.focus();return}talk()});
 $("copy").addEventListener("click",()=>{
-  const t="طلب ديمو PopupPush (من وكيل المكالمات)\n"+FIELDS.map(([k,l])=>l+": "+(lead[k]||"—")).join("\n");
+  const t="طلب ديمو PopupPush (من وكيل المكالمات)\n"+FIELDS.map(([k,l])=>l+": "+(lead[k]||"—")).join("\n")+(summary?"\nحاجته: "+(summary.need||"")+"\nاعتراضه: "+(summary.objection||"")+"\nالخطوة الجاية: "+(summary.next||""):"");
   navigator.clipboard.writeText(t).then(()=>{$("copy").textContent="✓ تم النسخ"},()=>{$("copy").textContent="ما تم النسخ"});
   setTimeout(()=>$("copy").textContent="نسخ ملخص الطلب",2000);
 });
 
 claude.use("sample").then(s=>{sample=s;if(!s)statusEl.textContent="المساعد مو متاح على هالشاشة"});
 claude.use("tts").then(t=>{tts=t});
+claude.use("db").then(d=>{db=d});
 claude.use("dictation").then(d=>{
   dict=d;if(!d)return;mic.hidden=false;$("note").textContent="بعد كل رد اضغط الدائرة وتكلّم، ولما تسكت ثانية بيرسل ردّك لحاله ويرد عليك.";
   d.onPartial(({text})=>{if(!partialEl)partialEl=add("u p","");partialEl.textContent=(heard+" "+text).trim()});
