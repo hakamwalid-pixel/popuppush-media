@@ -45,6 +45,7 @@ main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;p
 .msg{max-width:85%;padding:10px 14px;border-radius:16px;line-height:1.55}
 .msg.a{background:var(--l2);align-self:flex-start;border-start-start-radius:4px}
 .msg.u{background:rgba(79,209,165,.14);border:1px solid rgba(79,209,165,.35);align-self:flex-end;border-start-end-radius:4px}
+.rp{margin-inline-start:8px;background:none;border:0;cursor:pointer;font-size:16px;opacity:.75;min-width:32px;min-height:32px}.rp:hover{opacity:1}
 .msg.p{opacity:.6;font-style:italic}
 .empty{color:var(--mut);text-align:center;font-size:14px;padding:10px}
 form{display:flex;gap:8px;align-items:center}
@@ -192,7 +193,9 @@ let db=null,callId="",savedAt=0,summary=null,sample=null,tts=null,dict=null,turn
 function setOrb(s,txt){orb.className="orb "+s;statusEl.textContent=txt}
 function renderLead(){$("lead").innerHTML=FIELDS.map(([k,l])=>`<div id="f_${k}"><dt>${l}</dt><dd></dd></div>`).join("");
   for(const [k] of FIELDS){const v=(lead[k]||"").trim();const d=$("f_"+k);d.querySelector("dd").textContent=v;d.classList.toggle("got",!!v)}}
-function add(role,text){const e=log.querySelector(".empty");if(e)e.remove();const m=document.createElement("div");m.className="msg "+role;m.textContent=text;log.appendChild(m);log.scrollTop=log.scrollHeight;return m}
+function add(role,text){const e=log.querySelector(".empty");if(e)e.remove();const m=document.createElement("div");m.className="msg "+role;m.textContent=text;
+  if(role==="a"&&text){const b=document.createElement("button");b.type="button";b.className="rp";b.textContent="🔊";b.setAttribute("aria-label","أعد الصوت");b.addEventListener("click",()=>{stopVoice();say(text)});m.appendChild(b)}
+  log.appendChild(m);log.scrollTop=log.scrollHeight;return m}
 $("chips").innerHTML=CHIPS.map(c=>`<button type="button" class="chip">${c}</button>`).join("");
 renderLead();
 
@@ -200,9 +203,24 @@ function arVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^ar
 function say(text){
   setOrb("speak","المساعد يتكلّم…");
   const done=()=>{if(live)setOrb("off",dict?"دورك… اضغط الدائرة وتكلّم":"دورك… اكتب ردّك تحت")};
-  if(tts){tts.speak(text,{language:"ar",voice:$("voice").value,rate:+$("rate").value}).then(done,done);return}
-  try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="ar-SA";const v=arVoice();if(v)u.voice=v;u.rate=+$("rate").value;u.onend=done;u.onerror=done;speechSynthesis.speak(u);return}}catch(e){}
+  if(tts){
+    let tries=0;
+    const go=()=>tts.speak(text,{language:"ar",voice:$("voice").value,rate:+$("rate").value}).then(done,err=>{
+      const c=err&&err.code;
+      if(c==="viewer_stopped"||c==="interrupted"){done();return}
+      if(tries++<4&&(c==="busy"||c==="rate_limited"||!c)){setTimeout(go,c==="rate_limited"?1500:500);return}
+      if(fallbackSpeak(text,done))return;
+      lastErr=c||"";setOrb("off","ما طلع الصوت ("+(c||"خطأ")+") — كبّس 🔊 جنب الرد يعيده");
+    });
+    if(dict){let f=false;const once=()=>{if(!f){f=true;go()}};Promise.resolve().then(()=>dict.stop()).then(once,once);setTimeout(once,700)}else go();
+    return}
+  if(fallbackSpeak(text,done))return;
   done();
+}
+let lastErr="";
+function fallbackSpeak(text,done){
+  try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="ar-SA";const v=arVoice();if(v)u.voice=v;u.rate=+$("rate").value;u.onend=done;u.onerror=done;speechSynthesis.speak(u);return true}}catch(e){}
+  return false;
 }
 function stopVoice(){try{tts&&tts.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 
