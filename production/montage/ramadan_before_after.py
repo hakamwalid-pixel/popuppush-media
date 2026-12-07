@@ -1,6 +1,6 @@
 import os, sys, subprocess, shutil
 # المونتير — ريل «قبل وبعد» رمضان (٨ ديسمبر ٢٠٢٦). شغّله من جذر الريبو: python3 production/montage/ramadan_before_after.py keys|render (الخطوط من production/kafu-s1/fonts لازم تكون منزّلة)
-os.chdir('production/ramadan-wall')
+ROOT=os.getcwd(); os.chdir('production/ramadan-wall')
 for f in ['vw2.py', 'art_r.py', 'art_r2.py', 'art.py', 'art_sa.py']:
     exec(open(f).read())
 
@@ -16,12 +16,12 @@ def before_wall(y):
     s = ''
     x, yy, w, h = scr_rect(0, y)
     s += f'<rect x="{x}" y="{yy}" width="{w}" height="{h}" fill="#1B2029"/>'
-    s += t(x + w - 26, yy + 70, 'منيو الغدا', 36, DIM, 700, "start")
+    s += t(x + w - 26, yy + 70, 'منيو الغداء', 36, DIM, 700, "start")
     for k, a in enumerate(['برجر', 'باستا', 'سلطة', 'عصير']):
         s += t(x + w - 26, yy + 140 + k * 58, a, 28, DIM, 400, "start")
     x, yy, w, h = scr_rect(1, y)
     s += f'<rect x="{x}" y="{yy}" width="{w}" height="{h}" fill="#20252E"/>'
-    s += t(x + w / 2, yy + h * 0.40, 'عرض', 50, DIM) + t(x + w / 2, yy + h * 0.40 + 64, 'الغدا', 50, DIM)
+    s += t(x + w / 2, yy + h * 0.40, 'عرض', 50, DIM) + t(x + w / 2, yy + h * 0.40 + 64, 'الغداء', 50, DIM)
     s += t(x + w / 2, yy + h * 0.40 + 124, 'من ١٢ إلى ٤', 26, DIM, 400)
     x, yy, w, h = scr_rect(2, y)
     s += f'<rect x="{x}" y="{yy}" width="{w}" height="{h}" fill="#1B2029"/>'
@@ -39,8 +39,8 @@ def frame(tt):
     b += lock(375, 120, 0.42)
     # hook (0–2.4s), then headline after switch
     hA = 1 - ease((tt - 2.2) / 0.4)
-    b += f'<g opacity="{hA:.3f}">' + t(540, 360, 'أول يوم رمضان…', 70, TX) + t(540, 470, 'وشاشتك لسا على الغدا؟', 76, RED) + '</g>'
-    b += f'<g opacity="{1-hA:.3f}">' + t(540, 360, 'بلمسة وحدة', 70, TX) + t(540, 470, 'صار الإفطار', 80, HN) + '</g>'
+    b += f'<g opacity="{hA:.3f}">' + t(540, 360, 'أول يوم في رمضان…', 68, TX) + t(540, 470, 'وشاشتك ما زالت على الغداء؟', 66, RED) + '</g>'
+    b += f'<g opacity="{1-hA:.3f}">' + t(540, 360, 'بلمسة واحدة', 70, TX) + t(540, 470, 'أصبح الإفطار', 80, HN) + '</g>'
     # time tag above wall
     b += (f'<rect x="390" y="560" width="300" height="64" rx="32" fill="#1E2531" stroke="#2A3240" stroke-width="2"/>'
           + t(540, 604, 'وقت الإفطار' if tt > 2.4 else 'قبل المغرب', 34, HN if tt > 2.4 else RED, 700))
@@ -76,7 +76,7 @@ def png(tt, path):
 
 if __name__ == '__main__':
     mode = sys.argv[1]
-    out = 'reels/ramadan-wall'; os.makedirs(out, exist_ok=True)
+    out = os.path.join(ROOT, 'reels/ramadan-wall'); os.makedirs(out, exist_ok=True)
     if mode == 'keys':
         for tt in [0.8, 2.6, 6.0]:
             png(tt, f'{out}/key_{tt}.png')
