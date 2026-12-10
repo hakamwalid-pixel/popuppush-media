@@ -20,7 +20,7 @@ paste_kafu(h, 560, 255, 300, "happy", 0, "wave1")
 R = 1430
 T(d, (R, 95), "شاشاتك", font(84), WH)
 T(d, (R, 190), "تبيع عنك.", font(84), CY)
-T(d, (R, 305), "منيو وعروض ومباريات · من داشبورد واحد أو ريموت بجوالك", font(30, "SemiBold"), MUTE)
+T(d, (R, 305), "منيو وعروض ومباريات · من لوحة تحكم واحدة أو من تطبيق PopupPush", font(30, "SemiBold"), MUTE)
 T(d, (R, 355), "مقاهي · مطاعم · فنادق · مستشفيات · جهات حكومية", font(28, "SemiBold"), GOLD)
 d.text((R, 420), "popuppush.com", font=font(26, "SemiBold"), fill=WH, anchor="ra")
 h.save(OUT + "x_header.png")

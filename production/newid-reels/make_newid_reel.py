@@ -125,7 +125,7 @@ class Reel:
         # control row
         cy = y + cardh - 70
         d.rounded_rectangle([130, cy - 30, 230, cy + 30], 30, fill=self.A); d.ellipse([178, cy - 25, 228, cy + 25], fill=BG)
-        T(d, (R - 30, cy), "من لوحة تحكم واحدة أو من جوالك", px(40), MU, "rm")
+        T(d, (R - 30, cy), "من لوحة تحكم واحدة أو من تطبيق PopupPush", px(40), MU, "rm")
         yn = y + cardh + 50
         p = ease((t - 1.6) / 0.5)
         if p > 0:
