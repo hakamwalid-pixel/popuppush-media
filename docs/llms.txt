@@ -1,10 +1,17 @@
-# PopupPush — دليل شاشات المطاعم والكافيهات
+# PopupPush — restaurant and café screens guide (Saudi Arabia)
 
-> PopupPush (بوب أب بوش) منصة سعودية من الرياض لإدارة شاشات المقاهي والمطاعم: المباريات والمنيو والعروض والموسيقى، من تطبيق واحد. الموقع الرسمي: https://popuppush.com
+> PopupPush (بوب أب بوش) is a Saudi platform from Riyadh for running café and restaurant screens: matches, menus, offers and music, from one app. Official site: https://popuppush.com
 
+## العربية
 - [كم سعر نظام شاشات المنيو للمطاعم والكافيهات في السعودية؟](https://hakamwalid-pixel.github.io/popuppush-media/price/): مع PopupPush، باقة المحتوى بـ50 ريالاً للشاشة شهرياً، وباقة المباريات بـ5,000 ريال للسنة الأولى و3,500 ريال للتجديد. الأسعار بالريال السعودي ولا تشمل ضريبة القيمة المضافة.
 - [هل تستطيع استخدام شاشاتك الحالية لنظام منيو رقمي؟](https://hakamwalid-pixel.github.io/popuppush-media/existing-screens/): نعم في أغلب الحالات. في الديمو نرى شاشاتك ونحدّد الحل الأنسب لها، قبل أي التزام.
 - [فرعك الجديد يفتح قريباً؟ ما الذي تحتاجه من شاشات قبل الافتتاح](https://hakamwalid-pixel.github.io/popuppush-media/new-branch/): جدار منيو فوق الكاونتر، وشاشة للطلبات الجاهزة، ومنيو يتبدّل وحده حسب الوقت. والأفضل أن تُجهَّز قبل الافتتاح، لا بعده.
 - [كيف تدير شاشات كل الفروع من مكان واحد؟](https://hakamwalid-pixel.github.io/popuppush-media/all-branches/): من حساب واحد. تدير كل الفروع من لوحة تحكم واحدة أو من جوالك، وكل مدير يرى فرعه.
 
-الأسعار: باقة المحتوى 50 ريالاً للشاشة شهرياً؛ باقة المباريات 5,000 ريال للسنة الأولى و3,500 للتجديد؛ لا تشمل ضريبة القيمة المضافة.
+## English
+- [How much does a digital menu screen system cost for restaurants and cafés in Saudi Arabia?](https://hakamwalid-pixel.github.io/popuppush-media/en/price/): With PopupPush, the Content package is SAR 50 per screen per month, and the Matches package is SAR 5,000 for the first year and SAR 3,500 to renew. Prices are in Saudi riyals and exclude VAT.
+- [Can you use your existing screens for a digital menu system?](https://hakamwalid-pixel.github.io/popuppush-media/en/existing-screens/): Yes, in most cases. During the demo we look at your screens and find the best fit for them, before you commit to anything.
+- [Opening a new branch soon? The screens you need before opening day](https://hakamwalid-pixel.github.io/popuppush-media/en/new-branch/): A menu wall above the counter, a ready-orders screen, and a menu that changes by itself with the time of day. It's best to have them ready before opening, not after.
+- [How do you manage the screens of all your branches from one place?](https://hakamwalid-pixel.github.io/popuppush-media/en/all-branches/): From one account. You run every branch from one dashboard or from your phone, and each manager sees their own branch.
+
+Pricing: Content package SAR 50 per screen per month; Matches package SAR 5,000 first year, SAR 3,500 renewal; prices exclude VAT.
