@@ -1,6 +1,6 @@
 ---
 channel: LinkedIn article from the PopupPush company page
-status: draft, waiting for Hakam's approval (14 Dec 2026)
+status: scheduled on LinkedIn for Sat 19 Dec 2026 09:00 Riyadh
 question: كيف أدير شاشات كل الفروع من مكان واحد؟ (Q9)
 ---
 

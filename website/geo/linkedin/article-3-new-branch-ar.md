@@ -1,6 +1,6 @@
 ---
 channel: LinkedIn article from the PopupPush company page
-status: draft, waiting for Hakam's approval (14 Dec 2026)
+status: scheduled on LinkedIn for Thu 17 Dec 2026 09:00 Riyadh
 question: شو أحتاج شاشات لفرع مطعم جديد بالرياض؟ (Q10)
 ---
 

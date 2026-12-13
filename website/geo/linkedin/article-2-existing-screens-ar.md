@@ -1,6 +1,6 @@
 ---
 channel: LinkedIn article from the PopupPush company page
-status: draft, waiting for Hakam's approval (14 Dec 2026)
+status: scheduled on LinkedIn for Tue 15 Dec 2026 09:00 Riyadh
 question: هل أقدر أستخدم شاشاتي الحالية لنظام منيو رقمي؟ (Q7)
 ---
 
