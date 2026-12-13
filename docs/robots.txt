@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hakamwalid-pixel.github.io/popuppush-media/sitemap.xml
