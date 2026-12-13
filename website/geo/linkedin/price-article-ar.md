@@ -1,6 +1,6 @@
 ---
 channel: LinkedIn article from the PopupPush company page
-status: draft, waiting for Hakam's approval (14 Dec 2026)
+status: published 14 Dec 2026 00:58 — https://www.linkedin.com/pulse/كم-تكلف-شاشات-المنيو-للمطاعم-والكافيهات-في-السعودية-الأرقام-lq8hf/
 cover: brand/screens-logo/ (3-screen wall)
 hashtags: none
 ---
