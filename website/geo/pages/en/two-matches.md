@@ -4,11 +4,11 @@ lang: en
 
 # How do you show two matches at the same time in a café?
 
-**Short answer:** With PopupPush's Matches package, you choose which match shows on which screen and switch it with one tap from the dashboard or the PopupPush app. "Screen 1" shows one match and "Screen 2" shows the other. Matches are shown from your venue's own subscription; PopupPush does not provide channels or broadcasts.
+**Short answer:** With PopupPush's Matches package, you choose which match shows on which screen and switch it with one tap from the dashboard or the PopupPush app. "Sports 1" shows one match and "Sports 2" shows the other. Matches are shown from your venue's own subscription; PopupPush does not provide channels or broadcasts.
 
 ## What it looks like at your venue
 
-- **Screen 1 and Screen 2:** each screen shows the match you pick.
+- **Sports 1 and Sports 2:** each screen shows the match you pick.
 - **One-tap switching:** change the match on any screen from wherever you are, with no remotes.
 - **After the match:** the screens go back to the menu and offers by themselves.
 
