@@ -12,6 +12,8 @@ SRC=[
  ('phone-control','website/geo/pages/ar/phone-control.md',None),
  ('video-wall','website/geo/pages/ar/video-wall.md',None),
  ('prayer-time','website/geo/pages/ar/prayer-time.md',None),
+ ('two-matches','website/geo/pages/ar/two-matches.md',None),
+ ('offers-during-match','website/geo/pages/ar/offers-during-match.md',None),
 ]
 def inl(s):
     s=html.escape(s,quote=False)
@@ -93,7 +95,8 @@ def page(slug,title,desc,body,ld,crumb=True,lang='ar'):
 </body></html>'''
 SRC_EN=[('choose-system','website/geo/pages/en/choose-system.md',None),('price','website/geo/pages/price-en.md','How much does a digital menu screen system cost for restaurants and cafés in Saudi Arabia?'),
  ('existing-screens','website/geo/pages/en/existing-screens.md',None),('new-branch','website/geo/pages/en/new-branch.md',None),('all-branches','website/geo/pages/en/all-branches.md',None),
- ('phone-control','website/geo/pages/en/phone-control.md',None),('video-wall','website/geo/pages/en/video-wall.md',None),('prayer-time','website/geo/pages/en/prayer-time.md',None)]
+ ('phone-control','website/geo/pages/en/phone-control.md',None),('video-wall','website/geo/pages/en/video-wall.md',None),('prayer-time','website/geo/pages/en/prayer-time.md',None),
+ ('two-matches','website/geo/pages/en/two-matches.md',None),('offers-during-match','website/geo/pages/en/offers-during-match.md',None)]
 def build(lang,src):
     pages=[]
     for slug,f,forced in src:
