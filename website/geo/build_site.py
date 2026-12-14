@@ -4,10 +4,14 @@ OUT=ROOT+'/docs'
 BASE='https://hakamwalid-pixel.github.io/popuppush-media/'
 TODAY='2026-12-14'
 SRC=[
+ ('choose-system','website/geo/pages/ar/choose-system.md',None),
  ('price','website/geo/pages/price-ar.md','كم سعر نظام شاشات المنيو للمطاعم والكافيهات في السعودية؟'),
  ('existing-screens','website/geo/linkedin/article-2-existing-screens-ar.md',None),
  ('new-branch','website/geo/linkedin/article-3-new-branch-ar.md',None),
  ('all-branches','website/geo/linkedin/article-4-all-branches-ar.md',None),
+ ('phone-control','website/geo/pages/ar/phone-control.md',None),
+ ('video-wall','website/geo/pages/ar/video-wall.md',None),
+ ('prayer-time','website/geo/pages/ar/prayer-time.md',None),
 ]
 def inl(s):
     s=html.escape(s,quote=False)
@@ -87,8 +91,9 @@ def page(slug,title,desc,body,ld,crumb=True,lang='ar'):
 <p class="meta">{t['upd']}</p></main>
 <footer><div class="in">{t['foot']} · <a href="https://popuppush.com">popuppush.com</a> · {t['addr']}</div></footer>
 </body></html>'''
-SRC_EN=[('price','website/geo/pages/price-en.md','How much does a digital menu screen system cost for restaurants and cafés in Saudi Arabia?'),
- ('existing-screens','website/geo/pages/en/existing-screens.md',None),('new-branch','website/geo/pages/en/new-branch.md',None),('all-branches','website/geo/pages/en/all-branches.md',None)]
+SRC_EN=[('choose-system','website/geo/pages/en/choose-system.md',None),('price','website/geo/pages/price-en.md','How much does a digital menu screen system cost for restaurants and cafés in Saudi Arabia?'),
+ ('existing-screens','website/geo/pages/en/existing-screens.md',None),('new-branch','website/geo/pages/en/new-branch.md',None),('all-branches','website/geo/pages/en/all-branches.md',None),
+ ('phone-control','website/geo/pages/en/phone-control.md',None),('video-wall','website/geo/pages/en/video-wall.md',None),('prayer-time','website/geo/pages/en/prayer-time.md',None)]
 def build(lang,src):
     pages=[]
     for slug,f,forced in src:
