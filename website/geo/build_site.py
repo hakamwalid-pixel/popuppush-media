@@ -142,3 +142,8 @@ open(OUT+'/llms.txt','w').write(llm)
 open(OUT+'/.nojekyll','w').write('')
 for lang in ('ar','en'):
     for sl in slugs: print(u(lang,sl))
+
+# Plain-text sitemap (Search Console fallback when sitemap.xml shows "Couldn't fetch")
+import re as _re, os as _os
+_xml=open(_os.path.join(OUT,'sitemap.xml'),encoding='utf-8').read() if 'OUT' in globals() else open('docs/sitemap.xml',encoding='utf-8').read()
+open(_os.path.join(OUT,'sitemap.txt') if 'OUT' in globals() else 'docs/sitemap.txt','w',encoding='utf-8').write('\n'.join(_re.findall(r'<loc>([^<]+)</loc>',_xml))+'\n')
