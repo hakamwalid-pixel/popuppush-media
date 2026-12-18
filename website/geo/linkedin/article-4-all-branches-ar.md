@@ -1,6 +1,6 @@
 ---
 channel: LinkedIn article from the PopupPush company page
-status: updated to doc rev 17 (14 Dec); new LinkedIn date Mon 4 Jan 2027 09:00 Riyadh, pending Hakam approval
+status: updated to doc rev 17 (14 Dec); new LinkedIn date Mon 4 Jan 2027 09:00 Riyadh, APPROVED by Hakam (17 Dec «أتصرف كخبير بال geo» + 19 Dec «اتصرف» in task thread) — social agent publishes from Chrome at the slot
 question: كيف أدير شاشات كل الفروع من مكان واحد؟ (Q9)
 ---
 

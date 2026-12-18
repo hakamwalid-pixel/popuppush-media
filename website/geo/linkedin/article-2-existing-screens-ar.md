@@ -1,6 +1,6 @@
 ---
 channel: LinkedIn article from the PopupPush company page
-status: updated to doc rev 17 (14 Dec); new LinkedIn date Mon 21 Dec 2026 09:00 Riyadh, pending Hakam approval
+status: updated to doc rev 17 (14 Dec); new LinkedIn date Mon 21 Dec 2026 09:00 Riyadh, APPROVED by Hakam (17 Dec «أتصرف كخبير بال geo» + 19 Dec «اتصرف» in task thread) — social agent publishes from Chrome at the slot
 question: هل أقدر أستخدم شاشاتي الحالية لنظام منيو رقمي؟ (Q7)
 ---
 
